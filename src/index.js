@@ -1,9 +1,10 @@
 import dotenv from "dotenv";
-import app from "./app.js";
-import connectDB from "./db/index.js";
 dotenv.config({
   path: "./.env",
 });
+import app from "./app.js";
+import connectDB from "./db/index.js";
+
 connectDB()
   .then(() => {
     let port = process.env.PORT || 3000;
@@ -12,5 +13,5 @@ connectDB()
     });
   })
   .catch((err) => {
-    console.err("MongoDB connection failed", err);
+    console.error("MongoDB connection failed", err);
   });

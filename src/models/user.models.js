@@ -24,18 +24,18 @@ const userSchema = new Schema(
       index: true,
     },
     email: {
-      type: string,
+      type: String,
       required: true,
       unique: true,
       lowercase: true,
       trim: true,
     },
     fullname: {
-      type: string,
+      type: String,
       trim: true,
     },
     password: {
-      type: string,
+      type: String,
       required: [true, "Password is required"],
     },
     isEmailVerified: {
@@ -62,22 +62,22 @@ const userSchema = new Schema(
     timestamps: true,
   },
 );
-userSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next();
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
   this.password = await bcrypt.hash(this.password, 10);
-  next();
+  // next();
 });
 userSchema.methods.isPasswordCorrect = async function (password) {
   return await bcrypt.compare(password, this.password);
 };
-userSchema.methods.generateAcessToken = function () {
+userSchema.methods.generateAccessToken = function () {
   return jwt.sign(
     {
       _id: this._id,
       email: this.email,
     },
-    process.env.JWT_SECRET,
-    { expiresIn: process.env.ACESS_TOKEN_EXPIRY },
+    process.env.ACCESS_TOKEN_SECRET,
+    { expiresIn: process.env.ACCESS_TOKEN_EXPIRY },
   );
 };
 userSchema.methods.generateRefreshToken = function () {
